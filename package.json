@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-usage-balance",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Live token usage and account balance chip for the DeepSeek Harness Web conversation header",
   "license": "MIT",
   "author": "FOCUSSS8",
