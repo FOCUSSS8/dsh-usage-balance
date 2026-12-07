@@ -23,13 +23,22 @@ The chip reads the balance once when a Session's header mounts, at most once a m
 
 ## Install
 
-Add the repository as a plugin bundle, then enable it in **Plugins** if it is not already enabled:
+`dsh plugin` forwards its arguments to pnpm inside the profile directory, so either a git spec or a local checkout works:
 
 ```sh
+# from GitHub over HTTPS
 dsh plugin --profile web add github:FOCUSSS8/dsh-usage-balance
+
+# from GitHub over SSH, when github.com:443 is reachable but HTTPS is not
+dsh plugin --profile web add "git+ssh://git@github.com/FOCUSSS8/dsh-usage-balance.git"
+
+# from a local checkout
+dsh plugin --profile web add /path/to/dsh-usage-balance
 ```
 
-Replace `web` with your profile name if you run another one. A published npm release installs the same way (`dsh plugin --profile web add dsh-plugin-usage-balance`) once it exists.
+Replace `web` with your profile name if you run another one. Adding the dependency installs the files; the bundle still has to be enabled once under **Settings → Plugins** (its row is `dsh-plugin-usage-balance`), after which the chip appears in the conversation header. A published npm release installs with the same command using the bare package name.
+
+To check the install took effect, the header utilities slot should list an occupant with registration id `usage-balance`.
 
 ## Requirements
 
