@@ -1,5 +1,7 @@
 # dsh-plugin-usage-balance
 
+[![validate](https://github.com/FOCUSSS8/dsh-usage-balance/actions/workflows/validate.yml/badge.svg)](https://github.com/FOCUSSS8/dsh-usage-balance/actions/workflows/validate.yml)
+
 A live readout of token usage and account balance in the DeepSeek Harness Web conversation header.
 
 ```
