@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: '@local/usage-balance',
+  id: 'dsh-plugin-usage-balance',
   factory(require) {
     const React = require('react');
     const h = React.createElement;
