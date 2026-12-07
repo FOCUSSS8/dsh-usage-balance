@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Usage and balance",
-    "description": "Adds a live usage and balance chip to the conversation header. It shows the current context share and your platform balance; click it for context pressure, cumulative tokens, cache figures, and wallet details."
+    "description": "Adds a live usage and balance chip to the conversation header. It shows the current context share and your platform balance; click it for context pressure, cumulative tokens, cache figures, and wallet details.",
+    "detail": "docs/DETAIL.md"
   }
 }

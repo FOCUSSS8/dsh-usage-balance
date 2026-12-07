@@ -65,10 +65,24 @@ To check the install took effect, the header utilities slot should list an occup
 | `index.js` | Host half. Intentionally empty: the bundle exists to load the client module. |
 | `client.js` | Client half. Registers the header chip, the details sheet, and the locale dictionaries. |
 | `cordis.patch.yml` | Bundle patch that inserts the bundle row into the profile. |
-| `locale/*.json` | Display strings used by the plugin detail page. |
+| `locale/*.json` | Display strings and the plugin-details entries (`meta.detail`). |
+| `docs/` | Plugin details page: `DETAIL.md`, `DETAIL.zh.md`, and the shared `preview.svg` feature image. |
 | `icon.svg` | Plugin icon. |
+| `scripts/validate.mjs` | Dependency-free structural check (manifest, files, detail image rules). |
+| `.github/workflows/validate.yml` | CI: runs the check and `npm pack --dry-run` on Node 22. |
 
 Styling uses only public theme tokens (`--dsw-alias-*`, `--dsw-radius-*`, `--dsh-content-font-size-*`), so light and dark themes both work without overrides.
+
+## Development
+
+The plugin is a plain ESM pair with no build step and no dependencies:
+
+```sh
+node scripts/validate.mjs   # manifest, files, locales, detail image constraints
+npm pack --dry-run          # which files a publish would ship
+```
+
+`docs/preview.svg` is the image on the plugin details page: 640×300, text-free, and self-contained, so one file serves every language. Change it there and both `DETAIL.md` files pick it up.
 
 ## Uninstall
 

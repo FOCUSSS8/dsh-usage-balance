@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" role="img" aria-label="The usage and balance chip in the conversation header, and the details sheet it opens">
+  <defs>
+    <linearGradient id="backdrop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F6F8FC"/>
+      <stop offset="1" stop-color="#E7EDFB"/>
+    </linearGradient>
+    <filter id="soft" x="-10%" y="-10%" width="120%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#1B2536" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="300" fill="url(#backdrop)"/>
+
+  <!-- Conversation header with the chip on the right -->
+  <rect x="40" y="52" width="560" height="56" rx="14" fill="#FFFFFF" stroke="#DCE2EC" filter="url(#soft)"/>
+  <rect x="60" y="76" width="72" height="8" rx="4" fill="#C6CDDA"/>
+  <rect x="140" y="76" width="104" height="8" rx="4" fill="#DCE2EC"/>
+  <rect x="252" y="76" width="56" height="8" rx="4" fill="#E7ECF4"/>
+
+  <rect x="440" y="68" width="140" height="32" rx="16" fill="#EDF1FF" stroke="#C6D2FF"/>
+  <rect x="456" y="82" width="4" height="8" rx="2" fill="#4D6BFE"/>
+  <rect x="462" y="78" width="4" height="12" rx="2" fill="#4D6BFE" fill-opacity="0.8"/>
+  <rect x="468" y="74" width="4" height="16" rx="2" fill="#4D6BFE" fill-opacity="0.6"/>
+  <path d="M484 78v12" stroke="#CBD6F7" stroke-width="1"/>
+  <circle cx="498" cy="84" r="7" fill="#F6B23C"/>
+  <circle cx="498" cy="84" r="3" fill="#FFE0A6"/>
+  <rect x="512" y="79" width="42" height="8" rx="4" fill="#C3CFEF"/>
+
+  <!-- Details sheet: context occupancy and this-session rows -->
+  <rect x="40" y="124" width="274" height="140" rx="14" fill="#FFFFFF" stroke="#DCE2EC" filter="url(#soft)"/>
+  <rect x="60" y="144" width="84" height="8" rx="4" fill="#C6CDDA"/>
+  <rect x="152" y="144" width="48" height="8" rx="4" fill="#E7ECF4"/>
+
+  <rect x="60" y="170" width="234" height="10" rx="5" fill="#EDF1F7"/>
+  <rect x="60" y="170" width="178" height="10" rx="5" fill="#4D6BFE"/>
+  <rect x="238" y="170" width="16" height="10" rx="5" fill="#F6B23C"/>
+
+  <rect x="60" y="196" width="8" height="8" rx="2" fill="#4D6BFE"/>
+  <rect x="76" y="196" width="70" height="8" rx="4" fill="#E0E5EF"/>
+  <rect x="228" y="196" width="66" height="8" rx="4" fill="#CFD7E6"/>
+
+  <rect x="60" y="216" width="8" height="8" rx="2" fill="#7C8DB5"/>
+  <rect x="76" y="216" width="54" height="8" rx="4" fill="#E0E5EF"/>
+  <rect x="246" y="216" width="48" height="8" rx="4" fill="#CFD7E6"/>
+
+  <rect x="60" y="236" width="8" height="8" rx="2" fill="#A9B4CC"/>
+  <rect x="76" y="236" width="62" height="8" rx="4" fill="#E0E5EF"/>
+  <rect x="240" y="236" width="54" height="8" rx="4" fill="#CFD7E6"/>
+
+  <!-- Wallets: credit and bonus -->
+  <rect x="326" y="124" width="274" height="140" rx="14" fill="#FFFFFF" stroke="#DCE2EC" filter="url(#soft)"/>
+  <rect x="346" y="144" width="64" height="8" rx="4" fill="#C6CDDA"/>
+
+  <circle cx="360" cy="178" r="13" fill="#FFF3DA" stroke="#F3CE86"/>
+  <circle cx="360" cy="178" r="6" fill="#F6B23C"/>
+  <rect x="384" y="170" width="96" height="8" rx="4" fill="#D8DFEC"/>
+  <rect x="384" y="184" width="60" height="8" rx="4" fill="#E7ECF4"/>
+
+  <circle cx="360" cy="222" r="13" fill="#E8EEFF" stroke="#C2D0FF"/>
+  <circle cx="360" cy="222" r="6" fill="#4D6BFE"/>
+  <rect x="384" y="214" width="72" height="8" rx="4" fill="#D8DFEC"/>
+  <rect x="384" y="228" width="44" height="8" rx="4" fill="#E7ECF4"/>
+</svg>
