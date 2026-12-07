@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.1 — 2026-12-07
+
+- Fix `formatCount` rounding up to `1000k` just below a million; it now reads `1.00M`.
+- Format negative wallet amounts by truncating to cents like positive ones, and group digits with a fixed locale so a non-English browser cannot change the separator.
+- Report the Session total only when every counter arrived as a number, instead of showing a partial sum.
+- Build the stylesheet element once per mount instead of on every render.
+- CI: pin both actions by commit, cancel superseded runs, cap the job at 5 minutes, and check JavaScript syntax before the structural check.
+- Add `npm run validate` / `npm run pack:check`, a `.gitattributes` line-ending policy, and a check that the newest CHANGELOG entry matches the manifest version.
+
 ## 1.1.0 — 2026-12-07
 
 - Plugin details page: `locale/*.json` now declare `meta.detail`, backed by `docs/DETAIL.md`, `docs/DETAIL.zh.md`, and one shared text-free `docs/preview.svg` (640×300).

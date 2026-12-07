@@ -31,7 +31,7 @@ The chip reads the balance once when a Session's header mounts, at most once a m
 # from GitHub over HTTPS
 dsh plugin --profile web add github:FOCUSSS8/dsh-usage-balance
 
-# from GitHub over SSH, when github.com:443 is reachable but HTTPS is not
+# from GitHub over SSH
 dsh plugin --profile web add "git+ssh://git@github.com/FOCUSSS8/dsh-usage-balance.git"
 
 # from a local checkout
@@ -80,9 +80,11 @@ Styling uses only public theme tokens (`--dsw-alias-*`, `--dsw-radius-*`, `--dsh
 The plugin is a plain ESM pair with no build step and no dependencies:
 
 ```sh
-node scripts/validate.mjs   # manifest, files, locales, detail image constraints
-npm pack --dry-run          # which files a publish would ship
+npm run validate   # manifest, files, locales, detail image constraints, CHANGELOG version
+npm run pack:check # which files a publish would ship
 ```
+
+Both run on Node 22 in CI (`.github/workflows/validate.yml`), together with a syntax check of every script.
 
 `docs/preview.svg` is the image on the plugin details page: 640×300, text-free, and self-contained, so one file serves every language. Change it there and both `DETAIL.md` files pick it up.
 

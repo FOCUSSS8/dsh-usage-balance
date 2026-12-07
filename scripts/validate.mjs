@@ -35,6 +35,13 @@ if (!manifest.dsh?.client) fail('package.json is missing dsh.client');
 if (manifest.exports?.['./client'] !== './client.js') fail('package.json exports "./client" must point at ./client.js');
 if (manifest.dsh?.client?.platform !== 'web') fail('dsh.client.platform must be "web"');
 
+// The newest CHANGELOG entry has to name the version the manifest ships.
+const changelog = await readFile(join(root, 'CHANGELOG.md'), 'utf8');
+const newest = changelog.match(/^##\s+(?<version>\d+\.\d+\.\d+)\b/mu)?.groups?.version;
+if (newest === undefined) fail('CHANGELOG.md has no versioned `## x.y.z` entry');
+else if (newest !== manifest.version) fail(`CHANGELOG.md newest entry ${newest} must match package.json version ${manifest.version}`);
+else pass(`CHANGELOG.md newest entry is ${newest}`);
+
 const required = [
   'index.js',
   'client.js',

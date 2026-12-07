@@ -166,7 +166,10 @@ window.__ModuleLoader__.load({
       if (value < 1000) return String(Math.round(value));
       if (value < 1000000) {
         const scaled = value / 1000;
-        return (scaled < 10 ? scaled.toFixed(1) : String(Math.round(scaled))) + 'k';
+        if (scaled < 9.95) return scaled.toFixed(1) + 'k';
+        const rounded = Math.round(scaled);
+        // 999,950 and up round to a thousand thousands; promote them to the M suffix.
+        return rounded < 1000 ? String(rounded) + 'k' : (value / 1000000).toFixed(2) + 'M';
       }
       return (value / 1000000).toFixed(2) + 'M';
     }
@@ -189,7 +192,8 @@ window.__ModuleLoader__.load({
      */
     function groupDigits(text) {
       const parts = text.split('.');
-      return Number(parts[0]).toLocaleString() + '.' + parts[1];
+      // Pin the grouping locale: a Chinese or German browser must not move the thousands separator.
+      return Number(parts[0]).toLocaleString('en-US') + '.' + parts[1];
     }
 
     /**
@@ -203,12 +207,12 @@ window.__ModuleLoader__.load({
       const value = typeof amount === 'string' ? Number(amount) : amount;
       if (typeof value !== 'number' || !Number.isFinite(value)) return symbol + String(amount);
       if (value === 0) return symbol + '0.00';
-      if (value < 0) {
-        const magnitude = Math.abs(value);
-        return '-' + symbol + groupDigits(magnitude < 0.01 ? '0.01' : magnitude.toFixed(2));
-      }
-      if (value < 0.01) return '<' + symbol + '0.01';
-      return symbol + groupDigits(truncateCents(value));
+      const magnitude = Math.abs(value);
+      const negative = value < 0;
+      if (magnitude < 0.01) return (negative ? '-' : '') + '<' + symbol + '0.01';
+      // Truncate to cents in both directions, so a negative wallet reads like a positive one.
+      const body = symbol + groupDigits(truncateCents(magnitude));
+      return negative ? '-' + body : body;
     }
 
     /**
@@ -327,6 +331,8 @@ window.__ModuleLoader__.load({
 
         const [balance, setBalance] = React.useState(store.get);
         const dialogRef = React.useRef(null);
+        // One stylesheet element per mount instead of a fresh <style> on every render.
+        const styleNode = React.useMemo(() => h('style', null, STYLE), []);
 
         React.useEffect(() => store.subscribe(() => {
           setBalance(store.get());
@@ -348,11 +354,13 @@ window.__ModuleLoader__.load({
           });
         }, []);
 
-        const input = usage === undefined
+        // Sum only when every counter reported a number; a partial report would show a fake total.
+        const counters = usage === undefined
           ? undefined
-          : usage.uncachedInputTokens + usage.cacheReadTokens + usage.cacheWriteTokens;
-        const output = usage === undefined ? undefined : usage.outputTokens;
-        const total = usage === undefined ? undefined : input + output;
+          : [usage.uncachedInputTokens, usage.cacheReadTokens, usage.cacheWriteTokens, usage.outputTokens];
+        const counted = counters !== undefined
+          && counters.every((value) => typeof value === 'number' && Number.isFinite(value));
+        const total = counted ? counters[0] + counters[1] + counters[2] + counters[3] : undefined;
         const usedContext = pressure !== undefined && typeof pressure.projectedTokens === 'number'
           ? pressure.projectedTokens
           : pressure !== undefined && typeof pressure.pressureTokens === 'number'
@@ -461,7 +469,7 @@ window.__ModuleLoader__.load({
           + ' · ' + t('chip.context') + ' ' + contextLabel;
 
         return h('div', { className: 'ub-root' },
-          h('style', null, STYLE),
+          styleNode,
           h('button', {
             type: 'button',
             className: 'ub-chip',

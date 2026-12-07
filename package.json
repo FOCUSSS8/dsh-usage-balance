@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-usage-balance",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Live token usage and account balance chip for the DeepSeek Harness Web conversation header",
   "license": "MIT",
   "author": "FOCUSSS8",
@@ -20,6 +20,13 @@
     "url": "https://github.com/FOCUSSS8/dsh-usage-balance/issues"
   },
   "type": "module",
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "pack:check": "npm pack --dry-run"
+  },
+  "engines": {
+    "node": ">=20"
+  },
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
